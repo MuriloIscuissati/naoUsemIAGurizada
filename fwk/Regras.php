@@ -1,9 +1,9 @@
 <?php
 
 class Regras{
-    private string $tipo = "";
-    private string $gravidade = "";
-    private array $condicao = array();
+    private ?string $tipo;
+    private ?string $gravidade;
+    private ?array $condicao;
 
     
 
