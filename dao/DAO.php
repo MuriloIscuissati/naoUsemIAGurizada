@@ -25,4 +25,28 @@ class DAO{
 
         return $dados;
     }
+
+    public function corrigir(string $tabela, string $coluna, $id, $valorNovo): mixed{
+        //1 estabelecer conexao com o bd
+
+        $conn = Connection::getConnection();
+
+        //2 verificar se nao ha sql injection ou alguma outra maliciosidade
+
+        if(!preg_match("/^[A-Za-z_][A-Za-z0-9_]*$/", $tabela) or !preg_match("/^[A-Za-z_][A-Za-z0-9_]*$/", $coluna))
+            return "Nome da coluna ou da tabela inválido!!!";
+    
+        //3 executar o ziguiriguidum
+        $sql = "UPDATE $tabela
+                SET $coluna = :valorNovo
+                WHERE id = :id";
+
+        $stmt = $conn->prepare($sql);
+
+        $stmt->bindValue(":valorNovo", $valorNovo);
+        $stmt->bindValue(":id", $id);
+        return $stmt->execute();
+
+        //stmt->execute retona um booleano (true ou false)
+    }
 }

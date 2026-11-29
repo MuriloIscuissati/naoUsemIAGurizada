@@ -7,7 +7,7 @@ $dao = new DAO();
 
 $dados = $dao->getDados();
 
-print_rPre($dados);
+// print_rPre($dados);
 
 $validado = new ValiDADO();
 
@@ -21,12 +21,19 @@ $validado = new ValiDADO();
 // print_rPre($validacao);
 // $validado->validar("poder_judiciario", "salario");
 
-$validado->definirRegras("trim", "media");
+// $validado->definirRegras("trim", "media");
 
-$validacao = $validado->validar("poder_executivo", "nome");
+// $validacao = $validado->validar("poder_executivo", "nome");
 
-print_rPre($validacao);
+// print_rPre($validacao);
 
+
+
+
+$validado->definirRegras("normCase", "media", ["lower"]);
+$resultado = $validado->simular("poder_executivo", "nome");
+
+print_rPre($resultado);
 
 function print_rPre(?array $info){
     print "<pre>";
