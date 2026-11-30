@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Tempo de geração: 12-Nov-2026 às 20:45
+-- Tempo de geração: 30-Nov-2026 às 03:10
 -- Versão do servidor: 10.4.32-MariaDB
 -- versão do PHP: 8.2.12
 
@@ -24,117 +24,112 @@ SET time_zone = "+00:00";
 -- --------------------------------------------------------
 
 --
--- Estrutura da tabela `poder_executivo`
+-- Estrutura da tabela `municipios`
 --
 
-CREATE TABLE `poder_executivo` (
+CREATE TABLE `municipios` (
   `id` int(11) NOT NULL,
-  `nome` varchar(100) NOT NULL,
-  `salario` decimal(10,2) NOT NULL,
-  `cargo` varchar(100) NOT NULL,
-  `secretaria_ministerio` varchar(100) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+  `nome` varchar(60) DEFAULT NULL,
+  `uf` varchar(5) DEFAULT NULL,
+  `populacao` int(11) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Extraindo dados da tabela `poder_executivo`
+-- Extraindo dados da tabela `municipios`
 --
 
-INSERT INTO `poder_executivo` (`id`, `nome`, `salario`, `cargo`, `secretaria_ministerio`) VALUES
-(1, 'Marcos Vinicius', 19000.00, 'Ministro', 'Ministério da Economia'),
-(2, 'Juliana Castro', 13000.00, 'Secretária Executiva', 'Ministério da Justiça'),
-(3, 'Renato Aragão', 10500.00, 'Diretor', 'Ministério da Ciência e Tecnologia');
+INSERT INTO `municipios` (`id`, `nome`, `uf`, `populacao`) VALUES
+(1, 'Curitiba', 'PR', 1963726),
+(2, 'Londrina', 'PR', 580870),
+(3, 'Maringá', 'PR', 409657),
+(4, '  Cascavel ', 'PR', 348051),
+(5, 'ponta grossa', 'P', 358371),
+(6, NULL, 'PR', 100000),
+(7, 'Foz do Iguaçu', 'PR', -250000),
+(8, 'CURITIBA', 'PR', 1963726);
 
 -- --------------------------------------------------------
 
 --
--- Estrutura da tabela `poder_judiciario`
+-- Estrutura da tabela `secretarias`
 --
 
-CREATE TABLE `poder_judiciario` (
+CREATE TABLE `secretarias` (
   `id` int(11) NOT NULL,
-  `nome` varchar(100) NOT NULL,
-  `salario` decimal(10,2) NOT NULL,
-  `cargo` varchar(100) NOT NULL,
-  `vara_tribunal` varchar(100) NOT NULL,
-  `executivo_responsavel_id` int(11) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+  `nome` varchar(60) DEFAULT NULL,
+  `sigla` varchar(20) DEFAULT NULL,
+  `municipio_id` int(11) DEFAULT NULL,
+  `orcamento` int(11) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Extraindo dados da tabela `poder_judiciario`
+-- Extraindo dados da tabela `secretarias`
 --
 
-INSERT INTO `poder_judiciario` (`id`, `nome`, `salario`, `cargo`, `vara_tribunal`, `executivo_responsavel_id`) VALUES
-(1, 'Heloisa Helena', 24000.00, 'Juíza de Direito', '4ª Vara Cível', 1),
-(2, 'Claudio Buarque', 26000.00, 'Desembargador', 'Tribunal de Justiça', 2),
-(3, 'Vanessa Lopes', 12000.00, 'Analista', '1ª Vara Criminal', 99);
+INSERT INTO `secretarias` (`id`, `nome`, `sigla`, `municipio_id`, `orcamento`) VALUES
+(1, 'Saúde', 'SAU', 1, 5000000),
+(2, 'Educação', 'EDU', 1, 8000000),
+(3, 'Obras  ', 'OBR', 2, 3000000),
+(4, 'Meio Ambiente', 'MEIOAMB', 3, 1500000),
+(5, 'Cultura', 'CUL', 99, 900000),
+(6, 'SAÚDE', 'sau', 2, 4000000),
+(7, NULL, 'FAZ', 2, -1000),
+(8, 'Esportes', 'E', 4, 200000);
 
 -- --------------------------------------------------------
 
 --
--- Estrutura da tabela `poder_legislativo`
+-- Estrutura da tabela `servidores`
 --
 
-CREATE TABLE `poder_legislativo` (
+CREATE TABLE `servidores` (
   `id` int(11) NOT NULL,
-  `nome` varchar(100) NOT NULL,
-  `salario` decimal(10,2) NOT NULL,
-  `cargo` varchar(100) NOT NULL,
-  `partido_politico` varchar(20) NOT NULL,
-  `judiciario_vinculado_id` int(11) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+  `nome` varchar(80) DEFAULT NULL,
+  `cpf` varchar(20) DEFAULT NULL,
+  `idade` int(11) DEFAULT NULL,
+  `salario` int(11) DEFAULT NULL,
+  `cargo` varchar(40) DEFAULT NULL,
+  `secretaria_id` int(11) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Extraindo dados da tabela `poder_legislativo`
+-- Extraindo dados da tabela `servidores`
 --
 
-INSERT INTO `poder_legislativo` (`id`, `nome`, `salario`, `cargo`, `partido_politico`, `judiciario_vinculado_id`) VALUES
-(1, 'Bruno Mendes', 15000.00, 'Deputado', 'PARTIDO-X', 1),
-(2, 'Tatiane Ramos', 15000.00, 'Senadora', 'PARTIDO-Y', 50),
-(3, 'Diego Souza', 9000.00, 'Consultor', 'Sem Partido', 2);
+INSERT INTO `servidores` (`id`, `nome`, `cpf`, `idade`, `salario`, `cargo`, `secretaria_id`) VALUES
+(1, 'Ana Souza', '12345678901', 34, 4500, 'Analista', 1),
+(2, 'Bruno Lima', '98765432100', 45, 6200, 'Gerente', 2),
+(3, '  Carla Dias', '11122233344', 29, 3800, 'Assistente', 1),
+(4, 'diego alves', '55566677788', 51, 5100, 'Técnico', 3),
+(5, 'ELISA MENDES', '12345678901', 38, 4700, 'Analista', 2),
+(6, NULL, '22233344455', 40, 4000, 'Auxiliar', 1),
+(7, 'Fábio Rocha', '123456', 200, 5000, 'Motorista', 2),
+(8, 'Gabriela Nunes', '123.456.789-09', 27, -3000, 'Estagiária', 4),
+(9, 'Hugo Pires', '33344455566', 35, 4200, 'Analista', 77),
+(10, 'Irene Castro', '44455566677', 12, 300000, 'Diretora', 5),
+(11, 'Joana Reis', '66677788899', 30, 3900, NULL, 2);
 
 --
 -- Índices para tabelas despejadas
 --
 
 --
--- Índices para tabela `poder_executivo`
+-- Índices para tabela `municipios`
 --
-ALTER TABLE `poder_executivo`
+ALTER TABLE `municipios`
   ADD PRIMARY KEY (`id`);
 
 --
--- Índices para tabela `poder_judiciario`
+-- Índices para tabela `secretarias`
 --
-ALTER TABLE `poder_judiciario`
+ALTER TABLE `secretarias`
   ADD PRIMARY KEY (`id`);
 
 --
--- Índices para tabela `poder_legislativo`
+-- Índices para tabela `servidores`
 --
-ALTER TABLE `poder_legislativo`
+ALTER TABLE `servidores`
   ADD PRIMARY KEY (`id`);
-
---
--- AUTO_INCREMENT de tabelas despejadas
---
-
---
--- AUTO_INCREMENT de tabela `poder_executivo`
---
-ALTER TABLE `poder_executivo`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
-
---
--- AUTO_INCREMENT de tabela `poder_judiciario`
---
-ALTER TABLE `poder_judiciario`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
-
---
--- AUTO_INCREMENT de tabela `poder_legislativo`
---
-ALTER TABLE `poder_legislativo`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

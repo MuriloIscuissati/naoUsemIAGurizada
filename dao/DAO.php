@@ -34,7 +34,7 @@ class DAO{
         //2 verificar se nao ha sql injection ou alguma outra maliciosidade
 
         if(!preg_match("/^[A-Za-z_][A-Za-z0-9_]*$/", $tabela) or !preg_match("/^[A-Za-z_][A-Za-z0-9_]*$/", $coluna))
-            return "Nome da coluna ou da tabela inválido!!!";
+            throw new InvalidArgumentException("Nome da tabela ou da coluna inválidos");
     
         //3 executar o ziguiriguidum
         $sql = "UPDATE $tabela

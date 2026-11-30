@@ -1,42 +1,38 @@
 <?php
 
-require_once(__DIR__ . "/dao/DAO.php");
 require_once(__DIR__ . "/fwk/ValiDADO.php");
 
-$dao = new DAO();
+$v = new ValiDADO();
+$v->limparDashboard();
 
-$dados = $dao->getDados();
+$v->definirRegras("not null", "alta");
+$v->validar("servidores", "nome", true);
 
-// print_rPre($dados);
-
-$validado = new ValiDADO();
-
-// print_rPre(Validacao::normCase($dados["poder_executivo"], "nome", "title"));
-
-// $validado->definirRegras("", "alta", ["poder_executivo"]);
-
-// $validacao = $validado->validar("poder_judiciario", "executivo_responsavel_id");
-
-// $validado->definirRegras("intervalo", "baixa", ["min" => 0, "max" => 100]);
-// print_rPre($validacao);
-// $validado->validar("poder_judiciario", "salario");
-
-// $validado->definirRegras("trim", "media");
-
-// $validacao = $validado->validar("poder_executivo", "nome");
-
-// print_rPre($validacao);
+$v->limparRegras();
 
 
+$v->definirRegras("intervalo", "media", [16, 100]);
+$v->validar("servidores", "idade", true);
+
+$v->limparRegras();
 
 
-$validado->definirRegras("normCase", "media", ["lower"]);
-$resultado = $validado->simular("poder_executivo", "nome");
+$v->definirRegras("fk", "alta", ["secretarias"]);
+$v->validar("servidores", "secretaria_id", true);
 
-print_rPre($resultado);
+$v->limparRegras();
 
-function print_rPre(?array $info){
-    print "<pre>";
-    print_r($info);
-    print "</pre>";
-}
+
+$v->definirRegras("unique", "alta");
+$v->validar("servidores", "cpf", true);
+
+$v->limparRegras();
+
+
+$v->definirRegras("maxlen", "baixa", [11]);
+$v->validar("servidores", "cpf", true);
+
+$v->limparRegras();
+
+$v->definirRegras("trim", "baixa");
+$v->validar("servidores", "nome", true);
